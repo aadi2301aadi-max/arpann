@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Aditi | Propose Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --dark-pink: #c9184a;
+            --white: #fff0f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            overflow-x: hidden;
+            color: var(--dark-pink);
+        }
+
+        /* Heart Animation Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 2px solid var(--primary-pink);
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--primary-pink);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .active { display: flex; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeIn 2s;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        /* Home Page Styles */
+        .big-heart {
+            font-size: 100px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Journey Styles */
+        .timeline {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Proposal Styles */
+        .btn-container {
+            margin-top: 30px;
+            position: relative;
+            width: 300px;
+            height: 100px;
+        }
+
+        .prop-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background-color: #2ecc71;
+            color: white;
+            left: 0;
+        }
+
+        #noBtn {
+            background-color: #e74c3c;
+            color: white;
+            right: 0;
+        }
+
+        .success-msg {
+            display: none;
+            font-size: 2rem;
+            color: #2ecc71;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <nav>
+        <button class="nav-btn" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" onclick="showPage('journey')">Why You?</button>
+        <button class="nav-btn" onclick="showPage('propose')">The Question</button>
+    </nav>
+
+    <!-- PAGE 1: HOME -->
+    <section id="home" class="active">
+        <div class="big-heart">❤️</div>
+        <h1>Hey Aditi...</h1>
+        <p>I made this little corner of the internet just for you. <br> Every pixel here holds a bit of my heart.</p>
+    </section>
+
+    <!-- PAGE 2: JOURNEY -->
+    <section id="journey">
+        <h1>To My Boundless One</h1>
+        <div class="timeline">
+            <p><strong>Aditi,</strong> you are like your name—infinite and boundless.</p>
+            <p style="margin-top:15px;">You make ordinary days feel like poetry.<br>Your smile is the only sun I need.</p>
+            <p style="margin-top:15px;">From the first time we met to this very moment,<br>my world has only become brighter with you in it.</p>
+        </div>
+    </section>
+
+    <!-- PAGE 3: PROPOSAL -->
+    <section id="propose">
+        <h1 id="questionText">Will you be mine forever, Aditi?</h1>
+        <div class="btn-container" id="btnGroup">
+            <button class="prop-btn" id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button class="prop-btn" id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+        <div id="successMsg" class="success-msg">
+            ❤️ I knew you'd say Yes! You've made me the happiest person alive, Aditi! ❤️
+        </div>
+    </section>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Falling Hearts Background
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heart.style.opacity = Math.random();
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Moving "No" Button
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Celebrate on Yes
+        function celebrate() {
+            document.getElementById('questionText').style.display = 'none';
+            document.getElementById('btnGroup').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+            
+            // Extra heart burst
+            for(let i=0; i<100; i++) {
+                setTimeout(createSingleHeart, i * 50);
+            }
+        }
+
+        function createSingleHeart() {
+            const container = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = '1.5s';
+            container.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
